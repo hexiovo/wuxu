@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "wuxu": {
+      "command": "F:\\桌面\\程序\\wuxu\\dist\\Wuxu\\Wuxu.exe",
+      "args": ["mcp"],
+      "env": {"WUXU_CALLER": "personal"}
+    }
+  }
+}

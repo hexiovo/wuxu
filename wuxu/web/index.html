@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>物序 · 购物工作台</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/wuxu.png" />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/icons.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body class="home">
+    <a class="skip" href="#main">跳到工作区</a>
+    <header class="shell-head">
+      <div class="brandbar">
+        <a id="brand" href="#home" aria-label="物序主页"
+          ><img src="/wuxu.png" width="33" height="33" alt="" /><strong>物序</strong></a
+        >
+        <nav id="nav" aria-label="主要入口"></nav>
+        <button id="finder" class="ib" aria-label="搜索功能与记录"></button>
+      </div>
+    </header>
+    <div class="app">
+      <main id="main" tabindex="-1"></main>
+      <footer>
+        <span role="status" id="notice">正在连接本机服务…</span><button id="refresh">刷新</button
+        ><button id="receipts">录入回执</button>
+      </footer>
+    </div>
+    <dialog id="composer" aria-labelledby="capture-title">
+      <form id="capture">
+        <div class="section-head">
+          <h2 id="capture-title">快速录入</h2>
+          <button type="button" id="close-capture">关闭</button>
+        </div>
+        <div id="tabs" class="capture-tabs"></div>
+        <p class="hint" id="description"></p>
+        <input type="hidden" id="intent" /><label hidden id="received-date"
+          >通知日期 <input type="date" id="notice-date" /> <span class="hint">用于换算“今天、明天”</span></label
+        >
+        <textarea
+          id="input"
+          aria-label="录入文字或粘贴截图"
+          placeholder="记一条待买物品、粘贴取件通知，或拖入截图…"
+          rows="5"
+        ></textarea>
+        <div class="intake-footer">
+          <div class="controls">
+            <button type="button" id="pick">选择图片</button>
+            <input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            <label class="check"><input type="checkbox" id="keep" />长期存凭证</label>
+            <label class="check" id="auto-option" hidden
+              ><input type="checkbox" id="auto" />识别出取件通知时录入</label
+            >
+          </div>
+          <div class="controls">
+            <span class="hint">Enter 录入 · Shift+Enter 换行</span><button class="primary" id="submit">录入</button>
+          </div>
+        </div>
+        <div id="attachments" class="controls" hidden></div>
+        <p id="capture-status" role="status"></p>
+      </form>
+    </dialog>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <form id="dialog-form">
+        <div class="section-head"><h2 id="dialog-title"></h2></div>
+        <div id="dialog-body"></div>
+        <p role="alert" id="dialog-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" id="cancel">取消</button><button class="primary" id="confirm">确定</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
